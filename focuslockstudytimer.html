@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Focus Lock Timer</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #111;
+  color: white;
+  padding-top: 50px;
+}
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#timer {
+  font-size: 40px;
+  margin: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Focus Lock Study Timer</h1>
+
+<input type="number" id="minutes" placeholder="Enter minutes" />
+<br>
+<button onclick="startTimer()">Start</button>
+
+<div id="timer">00:00</div>
+<p>Distractions: <span id="distraction">0</span></p>
+
+<script>
+let timeLeft = 0;
+let interval = null;
+let distractions = 0;
+
+function startTimer() {
+  let mins = document.getElementById("minutes").value;
+  if (mins <= 0) {
+    alert("Enter valid minutes");
+    return;
+  }
+
+  timeLeft = mins * 60;
+  distractions = 0;
+  document.getElementById("distraction").innerText = distractions;
+
+  clearInterval(interval);
+  interval = setInterval(updateTimer, 1000);
+}
+
+function updateTimer() {
+  if (timeLeft <= 0) {
+    clearInterval(interval);
+    document.getElementById("timer").innerHTML =
+      "🎉 Session Completed!<br><button onclick='resetTimer()'>Start Again</button>";
+    return;
+  }
+
+  let minutes = Math.floor(timeLeft / 60);
+  let seconds = timeLeft % 60;
+
+  document.getElementById("timer").innerText =
+    minutes.toString().padStart(2, '0') + ":" +
+    seconds.toString().padStart(2, '0');
+
+  timeLeft--;
+}
+
+function resetTimer() {
+  document.getElementById("timer").innerText = "00:00";
+}
+
+document.addEventListener("visibilitychange", function() {
+  if (document.hidden) {
+    distractions++;
+    document.getElementById("distraction").innerText = distractions;
+  }
+});
+</script>
+
+</body>
+</html>
